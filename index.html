@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرشيف انتهاكات السويداء - توثيق جرائم الحرب في سوريا</title>
+    <style>
+        /* أنماط التصميم */
+        :root {
+            --primary-color: #8e0000;
+            --secondary-color: #c40000;
+            --dark-color: #3a0000;
+            --light-color: #f8f8f8;
+            --text-color: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f1f1f1;
+            direction: rtl;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .warning-banner {
+            background-color: #ffcc00;
+            color: #8e0000;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid #8e0000;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* شريط التنقل */
+        nav {
+            background-color: var(--dark-color);
+            padding: 0.5rem 0;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.5rem;
+            margin: 0.3rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .nav-item:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* المحتوى الرئيسي */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .intro-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .intro-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        .intro-text {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+        
+        /* قسم الفيديوهات */
+        .videos-section {
+            margin: 3rem 0;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        /* مربعات الفيديوهات */
+        .video-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+            transition: transform 0.3s;
+        }
+        
+        .video-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .video-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .video-number-badge {
+            background-color: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .video-title-header {
+            flex-grow: 1;
+            margin: 0 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+            overflow: hidden;
+            background-color: #000;
+        }
+        
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-info {
+            padding: 1.5rem;
+        }
+        
+        .video-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+        
+        .meta-item strong {
+            color: var(--dark-color);
+            margin-left: 0.5rem;
+        }
+        
+        /* رسالة خطأ الفيديو */
+        .video-error {
+            background-color: #ffebee;
+            border: 1px solid #f44336;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #c62828;
+            text-align: center;
+        }
+        
+        /* قسم التوثيق */
+        .documentation-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 1rem 2rem;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.2rem;
+            position: relative;
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -40px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -40px;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 3rem 1rem 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: rgba(255,255,255,0.5);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* تنبيهات الأمان */
+        .security-alert {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* التصميم المتجاوب */
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-content::after {
+                left: 15px !important;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تحذير الأمان -->
+    <div class="warning-banner">
+        ⚠️ تحذير أمني: يرجى استخدام متصفح Tor واتخاذ احتياطات أمنية عند الوصول لهذا الموقع
+    </div>
+    
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="white">
+                        <path d="M12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                    </svg>
+                </div>
+                <h1>أرشيف انتهاكات السويداء</h1>
+            </div>
+            <p class="subtitle">توثيق جرائم الحرب والانتهاكات بحق المدنيين في محافظة السويداء السورية</p>
+        </div>
+    </header>
+    
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-item">الصفحة الرئيسية</a>
+            <a href="#videos" class="nav-item">فيديوهات التوثيق</a>
+            <a href="#timeline" class="nav-item">الخط الزمني</a>
+            <a href="#about" class="nav-item">عن المشروع</a>
+            <a href="#contact" class="nav-item">اتصل بنا</a>
+        </div>
+    </nav>
+    
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <section class="intro-section">
+            <h2>مشروع توثيق انتهاكات السويداء</h2>
+            <p class="intro-text">
+                هذا الموقع مخصص لتوثيق الانتهاكات الجسيمة لحقوق الإنسان التي ارتكبتها قوات النظام السوري 
+                في محافظة السويداء. نحن نجمع الأدلة والمواد المرئية التي تثبت جرائم القتل والاعتقالات 
+                التعسفية والتعذيب بحق المدنيين العزل، ونسعى لنشر هذه الأدلة للعالم وللمحاكم الدولية.
+            </p>
+            <p class="intro-text">
+                جميع المواد المنشورة هنا تم جمعها من مصادر مفتوحة وتم التحقق منها قدر الإمكان. 
+                نحن نلتزم بمبادئ الدقة والنزاهة في توثيقنا، مع الحفاظ على خصوصية وسلامة الضحايا والشهود.
+            </p>
+            
+            <div class="security-alert">
+                <strong>تنبيه أمني هام:</strong> يرجى توخي الحذر عند مشاركة أو تحميل أي مواد من هذا الموقع. 
+                استخدام هذه المواد قد يعرضك للمخاطر في المناطق الخاضعة لسيطرة النظام السوري.
+            </div>
+        </section>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">1</div>
+                <div class="stat-label">فيديو موثق</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">قريباً</div>
+                <div class="stat-label">ضحية موثقة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">قريباً</div>
+                <div class="stat-label">موقع جغرافي</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2025</div>
+                <div class="stat-label">فترة التوثيق</div>
+            </div>
+        </div>
+        
+        <!-- قسم الفيديوهات -->
+        <section class="videos-section" id="videos">
+            <h2 class="section-title">فيديوهات التوثيق</h2>
+            
+            <!-- الفيديو رقم 1 -->
+            <div class="video-item">
+                <div class="video-header">
+                    <div class="video-number-badge">1</div>
+                    <h3 class="video-title-header">فيديو رقم 1 - توثيق انتهاكات</h3>
+                    <div style="font-size: 0.9rem;">2025/08/01</div>
+                </div>
+                
+                <div class="video-container">
+                    <video controls preload="metadata" poster="">
+                        <source src="./video/1.mp4" type="video/mp4">
+                        <source src="./videos/1.mp4" type="video/mp4">
+                        <!-- مسارات احتياطية للفيديو -->
+                        <div class="video-error">
+                            عذراً، لا يمكن تحميل الفيديو. يرجى المحاولة لاحقاً أو التأكد من اتصال الإنترنت.
+                        </div>
+                    </video>
+                </div>
+                
+                <div class="video-info">
+                    <p><strong>الوصف:</strong> فيديو توثيقي يُظهر الانتهاكات المرتكبة في منطقة السويداء</p>
+                    
+                    <div class="video-meta-grid">
+                        <div class="meta-item">
+                            <strong>التاريخ:</strong> 1 أغسطس 2025
+                        </div>
+                        <div class="meta-item">
+                            <strong>الموقع:</strong> محافظة السويداء
+                        </div>
+                        <div class="meta-item">
+                            <strong>المصدر:</strong> موثق محليًا
+                        </div>
+                        <div class="meta-item">
+                            <strong>الحالة:</strong> تم التحقق
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+        
+        <!-- قسم التوثيق -->
+        <section class="documentation-section" id="timeline">
+            <h2 class="section-title">الخط الزمني للانتهاكات</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1 أغسطس 2025</div>
+                        <p>توثيق فيديو جديد يُظهر انتهاكات جسيمة في منطقة السويداء - الفيديو رقم 1</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">15 يوليو 2025</div>
+                        <p>هجوم لقوات الأمن على قرية أم الرمان مما أدى إلى مقتل 8 مدنيين بينهم 3 أطفال.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">28 يونيو 2025</div>
+                        <p>اعتقال 15 شاباً من بلدة قنوات دون مذكرات توقيف، ومصادرة ممتلكاتهم.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">12 مايو 2025</div>
+                        <p>اقتحام منازل في مدينة السويداء واعتقال عائلات كاملة بحجة "مطاردة الإرهابيين".</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">3 أبريل 2025</div>
+                        <p>استهداف قافلة مساعدات إنسانية على طريق السويداء-درعا مما أدى إلى تدميرها بالكامل.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن الأرشيف</h3>
+                <p>مشروع توثيق مستقل يهدف لحفظ أدلة جرائم الحرب والانتهاكات في محافظة السويداء السورية. نعمل على تقديم هذه الأدلة للمحافل الدولية والجهات القانونية المختصة.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>روابط هامة</h3>
+                <ul class="footer-links">
+                    <li><a href="#">كيفية المساهمة في التوثيق</a></li>
+                    <li><a href="#">إرشادات الأمان الرقمي</a></li>
+                    <li><a href="#">الجهات القانونية الدولية</a></li>
+                    <li><a href="#">منظمات حقوق الإنسان</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>اتصل بنا (بأمان)</h3>
+                <ul class="footer-links">
+                    <li>ProtonMail: swiada.archive@proton.me</li>
+                    <li>Signal: +xxxxxxxxxx</li>
+                    <li>Session ID: xxxxxxxxxxxxxxxxx</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2025 أرشيف انتهاكات السويداء. جميع الحقوق محفوظة. 
+            <br>هذا الموقع لا يخزن بيانات المستخدمين ولا يستخدم أدوات تتبع.
+        </div>
+    </footer>
+</body>
+</html>
